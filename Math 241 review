@@ -1,0 +1,30 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Define the function
+def f(x):
+    return 2*x**3 + 3*x**2 - 12*x
+
+# Generate x values
+x = np.linspace(-4, 3, 400)
+y = f(x)
+
+# Critical points
+x_crit = np.array([-2, 1])
+y_crit = f(x_crit)
+
+# Plotting
+plt.figure(figsize=(8, 5))
+plt.plot(x, y, label=r'$f(x) = 2x^3 + 3x^2 - 12x$', color='blue')
+plt.scatter(x_crit, y_crit, color='red', zorder=5)
+plt.text(-2, 20.5, 'Local Max', ha='center', color='red')
+plt.text(1, -7.5, 'Local Min', ha='center', color='red')
+plt.axhline(0, color='gray', linewidth=0.5)
+plt.axvline(0, color='gray', linewidth=0.5)
+plt.title('Graph of $f(x) = 2x^3 + 3x^2 - 12x$')
+plt.xlabel('x')
+plt.ylabel('f(x)')
+plt.grid(True)
+plt.legend()
+plt.tight_layout()
+plt.show()
